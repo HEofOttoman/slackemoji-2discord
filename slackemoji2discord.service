@@ -1,0 +1,13 @@
+[Unit]
+Description=Slack Emoji 2 Discord bot that is kinda useful
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+ExecStart=/root/.deno/bin/deno run -A /root/slackemoji-2discord/bot.ts
+WorkingDirectory=/root/slackemoji-2discord
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
