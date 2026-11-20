@@ -44,7 +44,8 @@ This bot currently uses Deno & Discord.JS (and in the future maybe [Discordeno](
 4. Then, run:
 ```deno run --allow-read --allow-env --allow-net bot.ts```
 
-Or run the Dockerfile which should work.
+~~Or run the Dockerfile which should work.~~
+I've been using a `screen` this whole time, but recently switched to using systemd from this [wonderful beginner guide](https://guides.hackclub.app/index.php/Systemd).
 
 ### Usage
 Due to Discord TOS prohibiting the use of a user token to send messages *as* a user, this bot is not a true selfbot akin to Slack, but uses a simple quick workaround.
