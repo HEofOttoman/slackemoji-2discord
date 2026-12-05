@@ -22,18 +22,18 @@ client.on(Events.ClientReady, async () => {
 })
 
 client.on(Events.InteractionCreate, async (interaction) => {
+    if (interaction.isAutocomplete()){
+        try {
+            await slackEmojiCommand.autocomplete(interaction);
+        } catch (error) {
+            throw new Error(String(error));
+        } 
+    }
+    
     if (!interaction.isChatInputCommand()) return;
-
+    
     try {          
         if (interaction.commandName === 'slack-emoji') {
-            if (interaction.isAutocomplete()){
-                try {
-                    await slackEmojiCommand.autocomplete(interaction);
-                    return;
-                } catch (error) {
-                    throw new Error(String(error));
-                } 
-            }
             try {
                 await slackEmojiCommand.execute(interaction);
             } catch (error) {

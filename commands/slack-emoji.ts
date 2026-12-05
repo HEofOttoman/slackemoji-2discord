@@ -30,7 +30,7 @@ export default {
         // await interaction.followUp({content: ` \`\`\`${reqURL}\`\`\` `}); // sends thing as copyable text block
     },
     async autocomplete(interaction: AutocompleteInteraction) {
-        emojiAutocomplete(interaction);
+        await emojiAutocomplete(interaction);
     },
 }
 
@@ -39,11 +39,12 @@ interface emojiResponse {
 }
 
 export async function emojiAutocomplete(interaction: AutocompleteInteraction) {
-    const emojiCache : string[] = JSON.parse(await Deno.readTextFile("./emojis.json")); // emoji .json I save on from https://badger.hackclub.dev/emoji
+    const emojiCache : string[] = Object.keys(JSON.parse(await Deno.readTextFile("./emojis.json"))); // emoji .json I save on from https://badger.hackclub.dev/emoji
+    // console.log(emojiCache)
     const emojiOption = interaction.options.getFocused().toLowerCase();
 
-    const emojiMatches = await emojiCache.filter((name: any) => name.toLowerCase().includes(emojiOption));
-    await interaction.respond(await emojiMatches.map((name) => ({ name, value: name})) );
+    const emojiMatches = emojiCache.filter((name: any) => name.toLowerCase().includes(emojiOption)).slice(0,25);
+    await interaction.respond(emojiMatches.map((name) => ({ name, value: name.slice(0,100)})) );
 }
 
 async function getEmoji(emojiName: string) {
