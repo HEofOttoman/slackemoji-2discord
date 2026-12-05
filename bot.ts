@@ -1,9 +1,10 @@
 import "@std/dotenv/load"; 
 // This is what makes .env work like this
 import process from "node:process";
-import { Client, SlashCommandBuilder as _SlashCommandBuilder, Events, GatewayIntentBits, CommandInteraction as _CommandInteraction } from "discord.js";
+import { Client, SlashCommandBuilder as _SlashCommandBuilder, Events, GatewayIntentBits, CommandInteraction as _CommandInteraction, } from "discord.js";
 
 const DiscordToken = process.env.DISCORD_TOKEN;
+const EmojiEndpoint = process.env.EMOJI_ENDPOINT;
 
 if (!DiscordToken) { // Missing env safeguard
   throw new Error("Missing env variables.");
@@ -23,8 +24,16 @@ client.on(Events.ClientReady, async () => {
 client.on(Events.InteractionCreate, async (interaction) => {
     if (!interaction.isChatInputCommand()) return;
 
-    try {
+    try {          
         if (interaction.commandName === 'slack-emoji') {
+            if (interaction.isAutocomplete()){
+                try {
+                    await slackEmojiCommand.autocomplete(interaction);
+                    return;
+                } catch (error) {
+                    throw new Error(String(error));
+                } 
+            }
             try {
                 await slackEmojiCommand.execute(interaction);
             } catch (error) {

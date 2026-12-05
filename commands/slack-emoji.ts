@@ -1,9 +1,9 @@
-import { ChatInputCommandInteraction, MessageFlags, SlashCommandBuilder } from "discord.js";
+import { AutocompleteInteraction, ChatInputCommandInteraction, Interaction, MessageFlags, SlashCommandBuilder } from "discord.js";
 
 export default {
     data: new SlashCommandBuilder()
         .setName('slack-emoji').setDescription('Get a slack emoji by name (+100 aura super tuff)')
-        .addStringOption((option) => option.setName('emoji-name').setDescription('The name of the emoji to send (without colons)').setRequired(true))
+        .addStringOption((option) => option.setName('emoji-name').setDescription('The name of the emoji to send (without colons)').setRequired(true).setAutocomplete(true))
         .addBooleanOption((option) => option.setName('send-to-channel').setDescription('Send this bot, letting people know it exists, to the channel?')),
     async execute(interaction: ChatInputCommandInteraction) {
         // await fetch("https://badger.hackclub.dev/emoji");
@@ -28,13 +28,22 @@ export default {
         // await interaction.reply(`${reqURL}`); // sends real thing as bot
         // interaction.reply({content: ` \`\`\`${reqURL}\`\`\` `}); // sends thing as copyable text block
         // await interaction.followUp({content: ` \`\`\`${reqURL}\`\`\` `}); // sends thing as copyable text block
-        
-
-    }
+    },
+    async autocomplete(interaction: AutocompleteInteraction) {
+        emojiAutocomplete(interaction);
+    },
 }
 
 interface emojiResponse {
     name: string; imageUrl: string; alias: string;
+}
+
+export async function emojiAutocomplete(interaction: AutocompleteInteraction) {
+    const emojiCache : string[] = JSON.parse(await Deno.readTextFile("./emojis.json")); // emoji .json I save on from https://badger.hackclub.dev/emoji
+    const emojiOption = interaction.options.getFocused().toLowerCase();
+
+    const emojiMatches = await emojiCache.filter((name: any) => name.toLowerCase().includes(emojiOption));
+    await interaction.respond(await emojiMatches.map((name) => ({ name, value: name})) );
 }
 
 async function getEmoji(emojiName: string) {
