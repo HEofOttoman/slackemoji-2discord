@@ -13,6 +13,7 @@ export default {
         const channelSend = interaction.options.getBoolean('send-to-channel');
 
         const reqURL = await getEmoji(emojiName);
+        if (!reqURL) { await interaction.reply(`The emoji you have chosen is undefined or doesn't exist.`); return;}
 
         if (channelSend) {
             await interaction.deferReply(); // more time to stop crash if > 3 secs
@@ -23,6 +24,7 @@ export default {
             await interaction.deferReply({ephemeral: true});
             await interaction.editReply({content: ` \`\`\`${reqURL}\`\`\` `});
             // await interaction.reply({content: ` \`\`\`${reqURL}\`\`\` `, flags: [MessageFlags.Ephemeral]});
+            await interaction.followUp({content: ` ${reqURL} `, flags: [MessageFlags.Ephemeral]}); // sends thing as copyable text block
         }
         // console.log(`Sent emoji ${emojiName} to ${interaction.user.username} in ${interaction.guild?.name}`) // Logging?
         // await interaction.reply(`${reqURL}`); // sends real thing as bot
@@ -51,7 +53,7 @@ async function getEmoji(emojiName: string) {
     try {
         // const EVERYemoji = (await fetch('https://badger.hackclub.dev/emojis'));
         const emojiRes = await fetch(`https://cachet.hackclub.com/emojis/${emojiName}`);
-        const emoji = await emojiRes.json();
+        const emoji : emojiResponse = await emojiRes.json();
         return emoji.imageUrl;
 
     // EVERYemoji.find
