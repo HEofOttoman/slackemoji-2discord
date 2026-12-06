@@ -1,4 +1,4 @@
-import { AutocompleteInteraction, ChatInputCommandInteraction, Interaction, MessageFlags, SlashCommandBuilder } from "discord.js";
+import { ActionRowBuilder, AutocompleteInteraction, ButtonBuilder, ButtonInteraction, ButtonStyle, ChatInputCommandInteraction, Interaction, MessageFlags, SlashCommandBuilder, StringSelectMenuBuilder } from "discord.js";
 
 export default {
     data: new SlashCommandBuilder()
@@ -13,7 +13,11 @@ export default {
         const channelSend = interaction.options.getBoolean('send-to-channel');
 
         const reqURL = await getEmoji(emojiName);
-        if (!reqURL) { await interaction.reply(`The emoji you have chosen is undefined or doesn't exist.`); return;}
+        if (!reqURL) { await interaction.reply({content: `The emoji you have chosen is undefined or doesn't exist.`, flags: [MessageFlags.Ephemeral]}); return;}
+
+        const sendToChannel = new ButtonBuilder().setCustomId(reqURL)/*setCustomId('channelsend')*/.setLabel('Send This To Channel').setStyle(ButtonStyle.Primary);
+        // const emojiSearch = new StringSelectMenuBuilder().setCustomId('emoji-search').setOptions(emojiload());
+        const buttons : ActionRowBuilder<ButtonBuilder> = new ActionRowBuilder<ButtonBuilder>().addComponents(sendToChannel);
 
         if (channelSend) {
             await interaction.deferReply(); // more time to stop crash if > 3 secs
@@ -21,10 +25,10 @@ export default {
             // await interaction.reply(`${reqURL}`); // sends real thing as bot
             await interaction.followUp({content: ` \`\`\`${reqURL}\`\`\` `, flags: [MessageFlags.Ephemeral]}); // sends thing as copyable text block
         } else {
-            await interaction.deferReply({ephemeral: true});
+            await interaction.deferReply({flags: [MessageFlags.Ephemeral]});
             await interaction.editReply({content: ` \`\`\`${reqURL}\`\`\` `});
             // await interaction.reply({content: ` \`\`\`${reqURL}\`\`\` `, flags: [MessageFlags.Ephemeral]});
-            await interaction.followUp({content: ` ${reqURL} `, flags: [MessageFlags.Ephemeral]}); // sends thing as copyable text block
+            await interaction.followUp({content: ` ${reqURL} `, flags: [MessageFlags.Ephemeral], components: [buttons]/*components: [buttons]*/}); // sends thing as copyable text block
         }
         // console.log(`Sent emoji ${emojiName} to ${interaction.user.username} in ${interaction.guild?.name}`) // Logging?
         // await interaction.reply(`${reqURL}`); // sends real thing as bot
@@ -34,6 +38,10 @@ export default {
     async autocomplete(interaction: AutocompleteInteraction) {
         await emojiAutocomplete(interaction);
     },
+    async buttonPress(interaction: ButtonInteraction, reqEmoji?: string) {
+        // await interaction.reply(reqEmoji);
+        await interaction.reply(interaction.customId);
+    }
 }
 
 interface emojiResponse {
@@ -47,6 +55,11 @@ export async function emojiAutocomplete(interaction: AutocompleteInteraction) {
 
     const emojiMatches = emojiCache.filter((name: any) => name.toLowerCase().includes(emojiOption)).slice(0,25);
     await interaction.respond(emojiMatches.map((name) => ({ name, value: name.slice(0,100)})) );
+}
+
+export async function loadEmojiCache(cache?: string[]) {
+    const emojiCache : string[] = Object.keys(JSON.parse(await Deno.readTextFile("./emojis.json"))); // emoji .json I save on from https://badger.hackclub.dev/emoji
+    return emojiCache;
 }
 
 async function getEmoji(emojiName: string) {

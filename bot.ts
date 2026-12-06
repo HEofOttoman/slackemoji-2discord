@@ -29,8 +29,16 @@ client.on(Events.InteractionCreate, async (interaction) => {
             throw new Error(String(error));
         } 
     }
-    
+
+    if (interaction.isButton()) { await interaction.reply(interaction.customId); return;}
+
     if (!interaction.isChatInputCommand()) return;
+    /*if (interaction.isChatInputCommand()) {
+        // let command = interaction.client.application.commands.get(interaction.commandName); // what is ts pain
+        // if (!command) { throw new Error(`No command matching ${interaction.commandName}`) }
+    } else if (interaction.isButton()) {
+
+    }*/
     
     try {          
         if (interaction.commandName === 'slack-emoji') {
