@@ -30,7 +30,10 @@ client.on(Events.InteractionCreate, async (interaction) => {
         } 
     }
 
-    if (interaction.isButton()) { await interaction.reply(interaction.customId); return;}
+    if (interaction.isButton()) { 
+        const [, emojiUrl] = interaction.customId.split(',');
+        await interaction.reply(emojiUrl); 
+        return;}
 
     if (!interaction.isChatInputCommand()) return;
     /*if (interaction.isChatInputCommand()) {
