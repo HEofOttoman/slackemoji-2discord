@@ -1,5 +1,4 @@
 import { ActionRowBuilder, AttachmentBuilder, AutocompleteInteraction, ButtonBuilder, ButtonInteraction, ButtonStyle, ChatInputCommandInteraction, EmbedBuilder, Interaction, MessageFlags, SlashCommandBuilder, StringSelectMenuBuilder, StringSelectMenuInteraction } from "discord.js";
-import { load } from "@std/dotenv";
 
 export default {
     data: new SlashCommandBuilder()
@@ -16,11 +15,13 @@ export default {
         const reqURL = await getEmoji(emojiName);
         if (!reqURL) { await interaction.reply({content: `The emoji you have chosen is undefined or doesn't exist.`, flags: [MessageFlags.Ephemeral]}); return;}
 
+        const infoEmbed = new EmbedBuilder()
+            .setTitle(emojiName).setThumbnail(reqURL).setImage(reqURL).setDescription(` \`\`\`${reqURL}\`\`\` `);
         // const imageAttachment = new AttachmentBuilder(reqURL); // dont need unless hosting directly
         const sendToChannel = new ButtonBuilder().setCustomId(`send-to-channel: ${reqURL}`)/*setCustomId('channelsend')*/.setLabel('Send This Emoji To Channel').setStyle(ButtonStyle.Primary);
         // const emojiSearch = new StringSelectMenuBuilder().setCustomId('emoji-search').setOptions(emojiload());
         const addToServer = new ButtonBuilder().setCustomId(`add-to-server: ${reqURL}`);
-        const buttons : ActionRowBuilder<ButtonBuilder> = new ActionRowBuilder<ButtonBuilder>().addComponents(sendToChannel);
+        const buttons : ActionRowBuilder<ButtonBuilder> = new ActionRowBuilder<ButtonBuilder>().addComponents(sendToChannel, addToServer);
 
         if (channelSend) {
             await interaction.deferReply(); // more time to stop crash if > 3 secs
@@ -29,7 +30,7 @@ export default {
             await interaction.followUp({content: ` \`\`\`${reqURL}\`\`\` `, flags: [MessageFlags.Ephemeral]}); // sends thing as copyable text block
         } else {
             await interaction.deferReply({flags: [MessageFlags.Ephemeral]});
-            await interaction.editReply({content: ` \`\`\`${reqURL}\`\`\` \n ${reqURL}`, components: [buttons]});
+            await interaction.editReply({/*content: ` \`\`\`${reqURL}\`\`\` \n ${reqURL}`,*/ components: [buttons], embeds: [infoEmbed]});
             // await interaction.reply({content: ` \`\`\`${reqURL}\`\`\` `, flags: [MessageFlags.Ephemeral]});
             await interaction.followUp({content: ` ${reqURL} `, flags: [MessageFlags.Ephemeral], /*components: [buttons]*/ }); // sends thing as copyable text block
         }

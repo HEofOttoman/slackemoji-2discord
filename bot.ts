@@ -31,11 +31,11 @@ client.on(Events.InteractionCreate, async (interaction) => {
     }
 
     if (interaction.isButton()) { 
-        await interaction.deferReply();
+        if (interaction.customId === 'send-to-channel') {await interaction.deferReply();
         const [, emojiUrl] = interaction.customId.split(',');
         await interaction.editReply(emojiUrl); 
-        return;}
-
+        return;} if (interaction.customId === 'add-to-server') {await slackEmojiCommand.addEmoji}
+    }
     if (!interaction.isChatInputCommand()) return;
     /*if (interaction.isChatInputCommand()) {
         // let command = interaction.client.application.commands.get(interaction.commandName); // what is ts pain
