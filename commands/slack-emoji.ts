@@ -17,7 +17,7 @@ export default {
         if (!reqURL) { await interaction.reply({content: `The emoji you have chosen is undefined or doesn't exist.`, flags: [MessageFlags.Ephemeral]}); return;}
 
         // const imageAttachment = new AttachmentBuilder(reqURL); // dont need unless hosting directly
-        const sendToChannel = new ButtonBuilder().setCustomId(`send-to-channel: ${reqURL}`)/*setCustomId('channelsend')*/.setLabel('Send This To Channel').setStyle(ButtonStyle.Primary);
+        const sendToChannel = new ButtonBuilder().setCustomId(`send-to-channel: ${reqURL}`)/*setCustomId('channelsend')*/.setLabel('Send This Emoji To Channel').setStyle(ButtonStyle.Primary);
         // const emojiSearch = new StringSelectMenuBuilder().setCustomId('emoji-search').setOptions(emojiload());
         const addToServer = new ButtonBuilder().setCustomId(`add-to-server: ${reqURL}`);
         const buttons : ActionRowBuilder<ButtonBuilder> = new ActionRowBuilder<ButtonBuilder>().addComponents(sendToChannel);
@@ -29,9 +29,9 @@ export default {
             await interaction.followUp({content: ` \`\`\`${reqURL}\`\`\` `, flags: [MessageFlags.Ephemeral]}); // sends thing as copyable text block
         } else {
             await interaction.deferReply({flags: [MessageFlags.Ephemeral]});
-            await interaction.editReply({content: ` \`\`\`${reqURL}\`\`\` \n ${reqURL}`});
+            await interaction.editReply({content: ` \`\`\`${reqURL}\`\`\` \n ${reqURL}`, components: [buttons]});
             // await interaction.reply({content: ` \`\`\`${reqURL}\`\`\` `, flags: [MessageFlags.Ephemeral]});
-            await interaction.followUp({content: ` ${reqURL} `, flags: [MessageFlags.Ephemeral], components: [buttons]}); // sends thing as copyable text block
+            await interaction.followUp({content: ` ${reqURL} `, flags: [MessageFlags.Ephemeral], /*components: [buttons]*/ }); // sends thing as copyable text block
         }
         // console.log(`Sent emoji ${emojiName} to ${interaction.user.username} in ${interaction.guild?.name}`) // Logging?
         // await interaction.reply(`${reqURL}`); // sends real thing as bot

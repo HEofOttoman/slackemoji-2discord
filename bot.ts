@@ -1,7 +1,7 @@
 import "@std/dotenv/load"; 
 // This is what makes .env work like this
 import process from "node:process";
-import { Client, SlashCommandBuilder as _SlashCommandBuilder, Events, GatewayIntentBits, CommandInteraction as _CommandInteraction, } from "discord.js";
+import { Client, SlashCommandBuilder as _SlashCommandBuilder, Events, GatewayIntentBits, CommandInteraction as _CommandInteraction, ApplicationCommandOptionWithAutocompleteMixin, } from "discord.js";
 
 const DiscordToken = process.env.DISCORD_TOKEN;
 const EmojiEndpoint = process.env.EMOJI_ENDPOINT;
@@ -31,8 +31,9 @@ client.on(Events.InteractionCreate, async (interaction) => {
     }
 
     if (interaction.isButton()) { 
+        await interaction.deferReply();
         const [, emojiUrl] = interaction.customId.split(',');
-        await interaction.reply(emojiUrl); 
+        await interaction.editReply(emojiUrl); 
         return;}
 
     if (!interaction.isChatInputCommand()) return;
