@@ -15,8 +15,7 @@ export default {
         const reqURL = await getEmoji(emojiName);
         if (!reqURL) { await interaction.reply({content: `The emoji you have chosen is undefined or doesn't exist.`, flags: [MessageFlags.Ephemeral]}); return;}
 
-        const infoEmbed = new EmbedBuilder()
-            .setTitle(emojiName).setThumbnail(reqURL).setImage(reqURL).setDescription(` \`\`\`${reqURL}\`\`\` `);
+        // const infoEmbed = new EmbedBuilder()            .setTitle(emojiName).setThumbnail(reqURL).setImage(reqURL).setDescription(` \`\`\`${reqURL}\`\`\` `);
         // const imageAttachment = new AttachmentBuilder(reqURL); // dont need unless hosting directly
         const sendToChannel = new ButtonBuilder().setCustomId(`send-to-channel: ${reqURL}`)/*setCustomId('channelsend')*/.setLabel('Send This Emoji To Channel').setStyle(ButtonStyle.Primary);
         // const emojiSearch = new StringSelectMenuBuilder().setCustomId('emoji-search').setOptions(emojiload());
@@ -30,7 +29,7 @@ export default {
             await interaction.followUp({content: ` \`\`\`${reqURL}\`\`\` `, flags: [MessageFlags.Ephemeral]}); // sends thing as copyable text block
         } else {
             await interaction.deferReply({flags: [MessageFlags.Ephemeral]});
-            await interaction.editReply({/*content: ` \`\`\`${reqURL}\`\`\` \n ${reqURL}`,*/ embeds: [infoEmbed], components: [buttons], });
+            await interaction.editReply({content: ` \`\`\`${reqURL}\`\`\` \n ${reqURL}`, /*embeds: [infoEmbed],*/ components: [buttons], });
             // await interaction.reply({content: ` \`\`\`${reqURL}\`\`\` `, flags: [MessageFlags.Ephemeral]});
             await interaction.followUp({content: ` ${reqURL} `, flags: [MessageFlags.Ephemeral], /*components: [buttons]*/ }); // sends thing as copyable text block
         }
