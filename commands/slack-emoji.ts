@@ -20,7 +20,7 @@ export default {
         // const imageAttachment = new AttachmentBuilder(reqURL); // dont need unless hosting directly
         const sendToChannel = new ButtonBuilder().setCustomId(`send-to-channel: ${reqURL}`)/*setCustomId('channelsend')*/.setLabel('Send This Emoji To Channel').setStyle(ButtonStyle.Primary);
         // const emojiSearch = new StringSelectMenuBuilder().setCustomId('emoji-search').setOptions(emojiload());
-        const addToServer = new ButtonBuilder().setCustomId(`add-to-server: ${reqURL}`);
+        const addToServer = new ButtonBuilder().setCustomId(`add-to-server: ${reqURL}`).setLabel('').setLabel('Add this emoji as a custom channel emoji').setStyle(ButtonStyle.Secondary);
         const buttons : ActionRowBuilder<ButtonBuilder> = new ActionRowBuilder<ButtonBuilder>().addComponents(sendToChannel, addToServer);
 
         if (channelSend) {
