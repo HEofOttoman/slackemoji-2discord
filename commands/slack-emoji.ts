@@ -92,9 +92,10 @@ async function getEmoji(emojiName: string) {
     try {
         // const EVERYemoji = (await fetch('https://badger.hackclub.dev/emojis'));
         const emojiRes = await fetch(`https://cachet.hackclub.com/emojis/${emojiName}`);
+        if (!emojiRes.ok) return;
         const emoji : emojiResponse = await emojiRes.json();
         return emoji.imageUrl;
 
     // EVERYemoji.find
-    } catch (error) {console.error(error);}
+    } catch (error) {console.error('getEmoji error:', error);}
 }
