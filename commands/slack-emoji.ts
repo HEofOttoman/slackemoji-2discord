@@ -29,7 +29,7 @@ export default {
             await interaction.followUp({content: ` \`\`\`${reqURL}\`\`\` `, flags: [MessageFlags.Ephemeral]}); // sends thing as copyable text block
         } else {
             await interaction.deferReply({flags: [MessageFlags.Ephemeral]});
-            await interaction.editReply({content: ` \`\`\`${reqURL}\`\`\` \n ${reqURL}`, /*embeds: [infoEmbed],*/ components: [buttons], });
+            await interaction.editReply({content: ` \`\`\`${reqURL}\`\`\` \n ${reqURL}`, /*embeds: [infoEmbed],*/ /*components: [buttons],*/ });
             // await interaction.reply({content: ` \`\`\`${reqURL}\`\`\` `, flags: [MessageFlags.Ephemeral]});
             await interaction.followUp({content: ` ${reqURL} `, flags: [MessageFlags.Ephemeral], /*components: [buttons]*/ }); // sends thing as copyable text block
         }
